@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Literacy Corner</title>
+<style>
+:root{--bg:#f7f6ff;--card:#fff;--text:#292747;--muted:#69667c;--pri:#7056d9;--pri-d:#5038b8;--title:#5742b6;--soft:#f7f5ff;--line:#e3def8;--hero:linear-gradient(135deg,#c7b9ff,#a9e5ed);--alt:linear-gradient(135deg,#e4ddff,#d8f5f7);--src:#f0edff;--foot:#30275c;--hero-t:#30275c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#1f1c3d;--text:#ece9ff;--muted:#b5b0d6;--pri:#8b74f5;--pri-d:#a28fff;--title:#b9a9ff;--soft:#28244c;--line:#3a3567;--hero:linear-gradient(135deg,#3a2f7a,#1f5560);--alt:linear-gradient(135deg,#2a2457,#1d4047);--src:#1a1736;--foot:#0e0c20;--hero-t:#f0edff}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#1f1c3d;--text:#ece9ff;--muted:#b5b0d6;--pri:#8b74f5;--pri-d:#a28fff;--title:#b9a9ff;--soft:#28244c;--line:#3a3567;--hero:linear-gradient(135deg,#3a2f7a,#1f5560);--alt:linear-gradient(135deg,#2a2457,#1d4047);--src:#1a1736;--foot:#0e0c20;--hero-t:#f0edff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--card);padding:15px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:100;box-shadow:0 3px 15px #00000018}
+.logo{font-size:20px;font-weight:700;color:var(--pri)}
+nav a{text-decoration:none;color:var(--muted);margin-left:18px;font-size:14px;font-weight:600}
+nav a:hover{color:var(--pri)}
+.hero{padding:85px 8%;text-align:center;background:var(--hero)}
+.label{display:inline-block;background:var(--card);color:var(--pri);padding:7px 18px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:42px;line-height:1.2;color:var(--hero-t);margin-bottom:20px}
+.hero p{max-width:650px;margin:auto;color:var(--text);font-size:16px}
+.btn{display:inline-block;margin-top:25px;padding:13px 25px;background:var(--pri);color:#fff;border-radius:30px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--pri-d);transform:translateY(-2px)}
+section{padding:65px 8%}
+.st{text-align:center;margin-bottom:35px}
+.st h2{color:var(--title);font-size:29px}
+.st p{color:var(--muted);margin-top:8px}
+.about{background:var(--card);text-align:center}
+.about>p{max-width:800px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--card);padding:25px;border-radius:18px;box-shadow:0 5px 20px #00000014;transition:.2s}
+.card:hover{transform:translateY(-5px)}
+.icon{font-size:35px;margin-bottom:12px}
+.card h3{color:var(--title);margin-bottom:10px;font-size:18px}
+.card p,.tip p{color:var(--muted);font-size:14px}
+.tips{background:var(--card)}
+.tl{max-width:800px;margin:auto}
+.tip{display:flex;gap:18px;background:var(--soft);padding:18px;margin-bottom:15px;border-radius:15px}
+.tn{background:var(--pri);color:#fff;width:38px;height:38px;min-width:38px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.tip h3{color:var(--title);margin-bottom:4px}
+.gs{background:var(--alt)}
+.box{background:var(--card);max-width:750px;margin:auto;padding:30px;border-radius:20px;box-shadow:0 5px 25px #00000018;text-align:center}
+.q{font-size:19px;font-weight:700;margin:20px 0}
+.ans{display:block;width:100%;padding:13px;margin:10px 0;border:2px solid var(--line);background:var(--soft);border-radius:12px;cursor:pointer;font-size:15px;color:var(--text);transition:.2s}
+.ans:hover:not(:disabled){border-color:var(--pri)}
+.ans:disabled{cursor:default}
+.ans.ok{border-color:#2e9e5b;background:#2e9e5b33}
+.ans.no{border-color:#d24c4c;background:#d24c4c33}
+.fb{margin-top:18px;font-weight:700;color:var(--title)}
+.sc{color:var(--pri);font-weight:700;margin-bottom:15px}
+.res{margin-top:20px;font-weight:700;color:var(--title)}
+.qs{background:var(--card)}
+.src{background:var(--src)}
+.src ul{max-width:800px;margin:auto;padding-left:22px}
+.src li{margin:12px 0}
+.src a{color:var(--title);overflow-wrap:anywhere}
+.closing{text-align:center;background:var(--pri);color:#fff;padding:55px 8%}
+.closing h2{font-size:27px;margin-bottom:12px}
+footer{text-align:center;background:var(--foot);color:#fff;padding:18px;font-size:13px}
+@media(max-width:650px){header{flex-direction:column;gap:10px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}nav a{margin:0 5px;font-size:12px}.hero h1{font-size:31px}section{padding:50px 6%}.box{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">💜 Digital Literacy Corner</div>
+<nav><a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#materi">Materi</a><a href="#game">Game</a><a href="#quiz">Kuis</a></nav>
+</header>
+
+<div class="hero" id="home">
+<span class="label">✨ Smart Digital Generation</span>
+<h1>JEMPOL BIJAK,<br>DIGITAL CERDAS!</h1>
+<p>Cerdas Bermedia, Bijak Berbicara, Aman Berselancar. Yuk, belajar menjadi pengguna teknologi yang kritis, bertanggung jawab, dan produktif!</p>
+<a href="#materi" class="btn">Mulai Belajar →</a>
+</div>
+
+<section class="about" id="about">
+<div class="st"><h2>📱 Apa Itu Literasi Digital?</h2><p>Kenali sebelum menggunakan!</p></div>
+<p>Literasi digital adalah kemampuan seseorang untuk menggunakan, memahami, mengevaluasi, dan memanfaatkan teknologi digital secara kritis, bijak, aman, dan bertanggung jawab. Jadi, bukan hanya bisa menggunakan internet, tetapi juga memahami bagaimana menggunakannya dengan tepat.</p>
+</section>
+
+<section id="materi">
+<div class="st"><h2>🌟 5 Kunci Cerdas di Dunia Digital</h2><p>Hal sederhana yang perlu kita terapkan setiap hari.</p></div>
+<div class="cards">
+<div class="card"><div class="icon">🔍</div><h3>1. Saring Sebelum Sharing</h3><p>Periksa sumber informasi, baca isi berita secara lengkap, dan bandingkan dengan sumber terpercaya sebelum membagikannya.</p></div>
+<div class="card"><div class="icon">🔐</div><h3>2. Jaga Privasi dan Keamanan</h3><p>Jangan membagikan kata sandi atau data pribadi. Gunakan kata sandi yang kuat dan waspadai tautan mencurigakan.</p></div>
+<div class="card"><div class="icon">💬</div><h3>3. Bijak Berkomentar</h3><p>Gunakan bahasa yang sopan, hargai perbedaan pendapat, dan hindari ujaran kebencian maupun perundungan digital.</p></div>
+<div class="card"><div class="icon">👣</div><h3>4. Kenali Jejak Digital</h3><p>Pikirkan sebelum mengunggah sesuatu. Hargai privasi orang lain dan jangan menyebarkan foto atau informasi tanpa izin.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>5. Gunakan Teknologi secara Produktif</h3><p>Manfaatkan internet untuk belajar, mencari informasi, mengembangkan kreativitas, dan melakukan kegiatan positif.</p></div>
+</div>
+</section>
+
+<section class="tips">
+<div class="st"><h2>💡 Ingat 5 Hal Ini!</h2><p>Kebiasaan kecil untuk menjadi pengguna digital yang cerdas.</p></div>
+<div class="tl">
+<div class="tip"><div class="tn">1</div><div><h3>Periksa Informasi</h3><p>Jangan mudah percaya pada informasi yang belum jelas sumbernya.</p></div></div>
+<div class="tip"><div class="tn">2</div><div><h3>Lindungi Data Pribadi</h3><p>Jangan sembarangan memberikan informasi pribadi kepada orang lain.</p></div></div>
+<div class="tip"><div class="tn">3</div><div><h3>Berpikir Sebelum Berkomentar</h3><p>Pastikan komentar kita tidak menyakiti atau merugikan orang lain.</p></div></div>
+<div class="tip"><div class="tn">4</div><div><h3>Bijak Mengunggah</h3><p>Ingat, apa yang diunggah di internet dapat meninggalkan jejak digital.</p></div></div>
+<div class="tip"><div class="tn">5</div><div><h3>Manfaatkan Internet</h3><p>Gunakan teknologi untuk menambah pengetahuan dan mengembangkan kemampuan.</p></div></div>
+</div>
+</section>
+
+<section class="gs" id="game">
+<div class="st"><h2>🎮 Mini Game: Tebak Sikap Digital!</h2><p>Pilih tindakan yang paling tepat dalam situasi berikut.</p></div>
+<div class="box">
+<div class="sc" id="gameProgress"></div>
+<div class="q" id="gameQuestion">Memuat pertanyaan...</div>
+<div id="gameOptions"></div>
+<div class="fb" id="gameFeedback"></div>
+<button class="btn" id="gameNext" style="display:none">Pertanyaan Berikutnya →</button>
+<div class="res" id="gameResult"></div>
+<button class="btn" id="gameRestart" style="display:none">Main Lagi ↻</button>
+</div>
+</section>
+
+<section class="qs" id="quiz">
+<div class="st"><h2>🧠 Uji Pengetahuanmu!</h2><p>Seberapa cerdas kamu dalam menggunakan teknologi digital?</p></div>
+<div class="box">
+<div class="sc" id="quizProgress"></div>
+<div class="q" id="quizQuestion"></div>
+<div id="quizOptions"></div>
+<div class="fb" id="quizFeedback"></div>
+<button class="btn" id="quizNext" style="display:none">Lanjut →</button>
+<div class="res" id="quizResult"></div>
+<button class="btn" id="quizRestart" style="display:none">Ulangi Kuis ↻</button>
+</div>
+</section>
+
+<section class="src">
+<div class="st"><h2>📚 Sumber Belajar</h2><p>Pelajari literasi digital lebih lanjut melalui sumber berikut.</p></div>
+<ul>
+<li>Kementerian Komunikasi dan Informatika RI. <i>Modul Literasi Digital.</i><br><a href="https://jdih.komdigi.go.id/artikel_hukum/artikel-hukum/unduh/67" target="_blank" rel="noopener">Baca sumber →</a></li>
+<li>UNESCO (2021). <i>Media and Information Literate Citizens: Think Critically, Click Wisely!</i><br><a href="https://www.unesco.org/en/articles/media-and-information-literate-citizens" target="_blank" rel="noopener">Baca sumber →</a></li>
+<li>UNESCO (2022). <i>Global Standards for Media and Information Literacy Curricula Development Guidelines.</i><br><a href="https://www.unesco.org/sites/default/files/medias/files/2022/02/Global%20Standards%20for%20Media%20and%20Information%20Literacy%20Curricula%20Development%20Guidelines_EN.pdf" target="_blank" rel="noopener">Baca dokumen →</a></li>
+</ul>
+</section>
+
+<div class="closing">
+<h2>🌍 Jadilah Pengguna Digital yang Cerdas!</h2>
+<p>Dunia digital adalah cerminan perilaku kita. Jadilah pengguna yang cerdas, bukan sekadar pengguna yang aktif.</p>
+<a href="#home" class="btn" style="background:#fff;color:#6048c2">Kembali ke Atas ↑</a>
+</div>
+
+<footer>Digital Literacy Corner © 2026<br>Learn • Play • Be Smart</footer>
+
+<script>
+const gameData=[
+{q:"Kamu menerima berita viral di grup WhatsApp, tetapi tidak ada sumber yang jelas. Apa yang sebaiknya dilakukan?",o:["Langsung membagikannya","Memeriksa kebenaran dan sumbernya","Menambahkan judul yang lebih menarik"],a:1,e:"Periksa sumber dan bandingkan informasi sebelum membagikannya."},
+{q:"Temanmu mengunggah foto seseorang tanpa izin. Apa tindakan yang tepat?",o:["Ikut menyebarkan foto tersebut","Menjadikannya bahan lelucon","Mengingatkan agar menghargai privasi"],a:2,e:"Privasi orang lain harus dihormati, termasuk di internet."},
+{q:"Seseorang mengirim tautan mencurigakan dan meminta kata sandimu. Apa yang kamu lakukan?",o:["Tidak memberikannya dan menghindari tautan tersebut","Memberikan kata sandi","Meneruskan tautan kepada teman"],a:0,e:"Jangan pernah membagikan kata sandi melalui tautan atau pesan mencurigakan."},
+{q:"Ketika berbeda pendapat di media sosial, bagaimana sikap yang tepat?",o:["Menghina orang tersebut","Menulis komentar dengan sopan","Menyebarkan informasi pribadinya"],a:1,e:"Perbedaan pendapat harus disikapi dengan sopan dan saling menghargai."},
+{q:"Apa contoh penggunaan internet yang produktif?",o:["Mencari materi pembelajaran","Menyebarkan berita tanpa memeriksa","Mengganggu orang lain di media sosial"],a:0,e:"Internet dapat dimanfaatkan untuk belajar dan mengembangkan kemampuan."}
+];
+const quizData=[
+{q:"Apa arti literasi digital?",o:["Kemampuan bermain game","Kemampuan menggunakan teknologi secara kritis dan bertanggung jawab","Kemampuan menggunakan media sosial saja"],a:1,e:"Literasi digital mencakup kemampuan menggunakan dan mengevaluasi teknologi secara bijak."},
+{q:"Apa yang harus dilakukan sebelum membagikan berita?",o:["Memeriksa kebenaran informasi","Langsung menyebarkannya","Mengubah isi berita"],a:0,e:"Informasi perlu diperiksa terlebih dahulu agar tidak ikut menyebarkan hoaks."},
+{q:"Mengapa kata sandi harus dijaga?",o:["Agar mudah diketahui orang","Agar akun lebih aman","Agar bisa dibagikan"],a:1,e:"Kata sandi melindungi akun dan informasi pribadi."},
+{q:"Apa yang dimaksud dengan jejak digital?",o:["Riwayat aktivitas seseorang di dunia digital","Jejak kaki di tanah","Nama aplikasi di ponsel"],a:0,e:"Jejak digital adalah rekaman aktivitas atau informasi yang ditinggalkan saat menggunakan teknologi digital."},
+{q:"Manakah contoh perilaku bijak di media sosial?",o:["Menghina orang yang berbeda pendapat","Menyebarkan foto orang tanpa izin","Menghargai pendapat dan menjaga kesopanan"],a:2,e:"Menghargai orang lain merupakan bagian dari etika digital."}
+];
+
+function makeQuiz(p,data,label,doneText){
+  const $=s=>document.getElementById(p+s);
+  let i=0,score=0,done=false;
+  function show(){
+    done=false;
+    const d=data[i];
+    $("Progress").textContent=label+" "+(i+1)+" dari "+data.length;
+    $("Question").textContent=d.q;
+    $("Feedback").textContent="";
+    $("Result").textContent="";
+    $("Next").style.display="none";
+    $("Restart").style.display="none";
+    const box=$("Options");
+    box.innerHTML="";
+    d.o.forEach((t,k)=>{
+      const b=document.createElement("button");
+      b.className="ans";
+      b.textContent=t;
+      b.onclick=()=>check(k);
+      box.appendChild(b);
+    });
+  }
+  function check(k){
+    if(done)return;
+    done=true;
+    const d=data[i];
+    const bs=$("Options").children;
+    for(let n=0;n<bs.length;n++){
+      bs[n].disabled=true;
+      if(n===d.a)bs[n].classList.add("ok");
+    }
+    if(k===d.a){score++;$("Feedback").textContent="✅ Benar! "+d.e;}
+    else{bs[k].classList.add("no");$("Feedback").textContent="💡 Belum tepat. "+d.e;}
+    if(i<data.length-1){$("Next").style.display="inline-block";}
+    else{
+      $("Result").textContent="🏆 "+doneText+" Skor kamu: "+score+" dari "+data.length;
+      $("Restart").style.display="inline-block";
+    }
+  }
+  $("Next").onclick=()=>{i++;show();};
+  $("Restart").onclick=()=>{i=0;score=0;show();};
+  show();
+}
+makeQuiz("game",gameData,"Pertanyaan","Permainan selesai!");
+makeQuiz("quiz",quizData,"Soal","Kuis selesai!");
+</script>
+</body>
+</html>
